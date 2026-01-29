@@ -1,0 +1,45 @@
+:root {
+  /* Colors - Premium Dark Space Theme */
+  --color-bg-deep: #050511;
+  --color-bg-glass: rgba(255, 255, 255, 0.03);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.07);
+  --color-border-glass: rgba(255, 255, 255, 0.08);
+  --color-border-highlight: rgba(255, 255, 255, 0.2);
+  
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.6);
+  --color-text-muted: rgba(255, 255, 255, 0.4);
+
+  /* Accents - Neon & Vibrant */
+  --color-accent-primary: #00F0FF; /* Cyber Cyan */
+  --color-accent-secondary: #7000FF; /* Electric Purple */
+  --color-accent-tertiary: #FF0055; /* Neon Pink */
+  
+  --color-success: #00FF94;
+  --color-warning: #FFB800;
+  --color-danger: #FF0055;
+
+  /* Glassmorphism */
+  --backdrop-blur: 20px;
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --glass-border: 1px solid var(--color-border-glass);
+
+  /* Spacing & Layout */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  --header-height: 80px;
+  --sidebar-width: 260px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
