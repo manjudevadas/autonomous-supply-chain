@@ -1,0 +1,298 @@
+.make-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.production-flow-card {
+  padding: 24px;
+}
+
+.production-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.header-metrics {
+  display: flex;
+  gap: 24px;
+}
+
+.prod-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.prod-metric .label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.prod-metric .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: var(--font-heading);
+}
+
+.prod-metric .value.warning {
+  color: var(--status-warning);
+}
+
+/* Flow Chart Grid */
+.flow-diagram {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+}
+
+.flow-node {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass-strong);
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flow-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: var(--color-secondary);
+}
+
+.flow-node h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.875rem;
+  color: var(--text-main);
+}
+
+.node-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.node-stats span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.flow-node.highlight {
+  background: rgba(249, 115, 22, 0.15); /* Orange tint indicative of Kilns */
+  border: 1px solid var(--color-accent);
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.2);
+}
+
+.flow-node.highlight h4 {
+  color: var(--color-accent);
+}
+
+.flow-node.alert {
+  border-color: var(--status-warning);
+}
+
+.flow-node.alert::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--status-warning);
+  border-radius: 50%;
+  animation: pulseGlow 2s infinite;
+}
+
+/* specific positions for the toilet flow */
+.node-glaze { grid-column: 1; grid-row: 1; }
+.node-slip { grid-column: 1; grid-row: 2; }
+.node-mold { grid-column: 1; grid-row: 3; }
+.node-casting { grid-column: 2; grid-row: 2; }
+.node-drying { grid-column: 3; grid-row: 2; }
+.node-wi { grid-column: 4; grid-row: 2; }
+.node-kilns { grid-column: 4; grid-row: 3; }
+.node-glost { grid-column: 3; grid-row: 3; }
+
+/* Connecting lines */
+.flow-connections {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.line {
+  position: absolute;
+  background: var(--border-glass-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.line::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-style: solid;
+  position: absolute;
+}
+
+/* Line from Glaze to WI */
+.line-glaze-wi {
+  top: calc(16.6% + 40px); /* rough vertical center of row 1 */
+  left: calc(10% + 50px);
+  width: calc(60% - 50px);
+  height: 4px;
+}
+.line-glaze-wi-down {
+  top: calc(16.6% + 40px);
+  left: 70%;
+  width: 4px;
+  height: calc(33.3% - 40px);
+}
+.line-glaze-wi-down::after {
+  border-width: 6px 4px 0 4px;
+  border-color: var(--border-glass-strong) transparent transparent transparent;
+  bottom: -6px;
+}
+
+/* Lines for Sequence */
+.arrow-right {
+  height: 4px;
+  width: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.arrow-right::after {
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--border-glass-strong);
+  right: -6px;
+}
+
+.line-slip-cast { left: calc(20% - 20px); }
+.line-cast-dry { left: calc(40% - 20px); }
+.line-dry-wi { left: calc(60% - 20px); }
+
+/* Mold to Casting */
+.line-mold-cast {
+  top: calc(83.3% - 40px);
+  left: calc(10% + 50px);
+  width: calc(10% - 30px);
+  height: 6px;
+  background: rgba(147, 197, 253, 0.4); /* light blue */
+}
+.line-mold-cast-up {
+  top: calc(50% + 40px);
+  left: calc(30% - 40px);
+  width: 6px;
+  height: calc(33.3% - 80px);
+  background: rgba(147, 197, 253, 0.4);
+}
+.line-mold-cast-up::after {
+  border-width: 0 5px 8px 5px;
+  border-color: transparent transparent rgba(147, 197, 253, 0.4) transparent;
+  top: -8px;
+}
+
+/* WI to Kilns */
+.line-wi-kiln {
+  top: calc(50% + 40px);
+  left: calc(70% - 2px);
+  width: 4px;
+  height: calc(33% - 80px);
+}
+.line-wi-kiln::after {
+  border-width: 6px 4px 0 4px;
+  border-color: var(--border-glass-strong) transparent transparent transparent;
+  bottom: -6px;
+}
+
+/* Kiln to Glost */
+.line-kiln-glost {
+  height: 4px;
+  width: 40px;
+  top: calc(83.3% - 2px);
+  left: calc(60% - 20px);
+}
+.line-kiln-glost::after {
+  border-width: 4px 6px 4px 0;
+  border-color: transparent var(--border-glass-strong) transparent transparent;
+  left: -6px;
+}
+
+.intelligence-insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.insight-card {
+  padding: 20px;
+}
+
+.insight-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.insight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg-hover);
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--color-secondary);
+}
+
+.insight-item.warning {
+  border-left-color: var(--status-warning);
+}
+
+.insight-item p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.insight-item span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 4px;
+}

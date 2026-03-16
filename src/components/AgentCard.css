@@ -1,0 +1,106 @@
+.agent-card {
+  gap: 16px;
+  min-width: 240px;
+}
+
+.agent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.agent-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.bg-primary { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light)); }
+.bg-secondary { background: linear-gradient(135deg, var(--color-secondary), #06b6d4); }
+.bg-accent { background: linear-gradient(135deg, var(--color-accent), #f97316); }
+.bg-warning { background: linear-gradient(135deg, var(--status-warning), #d97706); }
+
+.agent-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-hover);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-dot.active {
+  background-color: var(--status-success);
+  box-shadow: 0 0 8px var(--status-success);
+}
+
+.status-dot.processing {
+  background-color: var(--status-warning);
+  animation: pulseGlow 2s infinite;
+}
+
+.status-dot.idle {
+  background-color: var(--text-muted);
+}
+
+.status-text {
+  color: var(--text-muted);
+}
+
+.agent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agent-name {
+  font-size: 1.25rem;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.agent-role {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.agent-footer {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-glass-strong);
+}
+
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 4px 12px;
+  border-radius: 16px;
+}
+
+.task-count {
+  font-weight: 700;
+  color: var(--status-info);
+}
+
+.task-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

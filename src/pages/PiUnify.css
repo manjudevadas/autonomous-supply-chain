@@ -1,0 +1,270 @@
+.unify-overview {
+  margin-bottom: 24px;
+}
+
+.overview-card {
+  max-width: 600px;
+}
+
+.overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.overview-header h3 {
+  font-size: 1.25rem;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.health-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.score {
+  font-size: 2rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--status-success);
+}
+
+.score-label {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--status-success);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.health-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.metric-label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  width: 150px;
+}
+
+.metric-bar-container {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-hover);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.metric-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-secondary), var(--status-success));
+}
+
+.metric-value {
+  font-weight: 600;
+  font-family: var(--font-heading);
+}
+
+.mt-4 {
+  margin-top: 16px;
+}
+
+/* Pipeline Visualizer */
+.pipeline-visualizer {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass-strong);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.pipeline-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  position: relative;
+}
+
+.pipeline-stage {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.align-left { align-items: flex-start; }
+.align-center { align-items: center; }
+.align-right { align-items: flex-end; }
+
+.stage-title {
+  position: absolute;
+  top: -30px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pipeline-connector {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 2px;
+  z-index: 1;
+}
+
+.connector-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.connector-line.animated::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-secondary), transparent);
+  animation: dataFlow 2s linear infinite;
+}
+
+@keyframes dataFlow {
+  0% { left: -50%; }
+  100% { left: 100%; }
+}
+
+.connector-icon {
+  background: var(--bg-dark);
+  color: var(--text-muted);
+  padding: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  position: relative;
+  z-index: 2;
+}
+
+/* Nodes */
+.source-node {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  width: 250px;
+}
+
+.source-node .node-icon {
+  color: var(--color-primary-light);
+}
+
+.node-info h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.node-info span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.node-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--status-success);
+  margin-top: 4px;
+}
+
+.ledger-node {
+  align-items: center;
+  text-align: center;
+  padding: 32px;
+  width: 300px;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(0, 194, 203, 0.3);
+}
+
+.ledger-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 194, 203, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  animation: rotateSlow 10s linear infinite;
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ledger-ring > svg {
+  animation: rotateSlow 10s linear infinite reverse; /* counter-rotate icon so it stays upright */
+}
+
+.ledger-node h3 {
+  font-size: 1.5rem;
+  margin: 0 0 4px 0;
+}
+
+.ledger-node p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+
+.pulse-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 194, 203, 0.1);
+  color: var(--color-secondary);
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.875rem;
+}
+
+.dest-node {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  width: 220px;
+}
+
+.dest-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secondary);
+}
