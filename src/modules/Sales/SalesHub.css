@@ -1,0 +1,16 @@
+.p-lg {
+  padding: 1.5rem;
+}
+
+.mb-md {
+  margin-bottom: 1rem;
+}
+
+.mt-lg {
+  margin-top: 1.5rem;
+}
+
+.chart-container {
+  height: 300px;
+  width: 100%;
+}
